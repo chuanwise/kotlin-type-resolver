@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 /**
  * 可能可以作为可解析类型成员的类型。

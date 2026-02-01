@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Chuanwise and contributors.
+ * Copyright 2026 Chuanwise and contributors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
@@ -54,42 +54,6 @@ inline fun <T> TypeResolver.buildType(
     rawClass: KClass<T & Any>, block: ResolvableTypeBuilder<T>.() -> Unit
 ): ResolvableType<T> {
     return ResolvableTypeBuilder<T>(rawClass, this).apply(block).build()
-}
-
-@Suppress("UNCHECKED_CAST")
-inline fun <reified T> TypeResolver.buildType(
-    block: ResolvableTypeBuilder<T>.() -> Unit
-): ResolvableType<T> {
-    return buildType(T::class as KClass<T & Any>, block)
-}
-
-private fun ResolvableType<*>?.promptByOuterType(type: ResolvableType<*>, typeResolver: TypeResolver) {
-    require(type is ResolvableTypeImpl<*>) { "Type must be ResolvableTypeImpl" }
-
-    for (resolvableType in generateSequence(this) { it.ownerType }) {
-        if (type.isResolved || type.isInnerClass) {
-            break
-        }
-
-        for (typeArgument in resolvableType.typeArguments) {
-            val typeArgumentType = typeArgument.type ?: continue
-            type.prompt(
-                typeArgument.name, typeArgumentType.rawType,
-                resolvableType as ResolvableTypeImpl<*>, typeResolver
-            )
-
-            if (type.isResolved) {
-                break
-            }
-        }
-    }
-}
-
-private fun ResolvableType<*>?.getTypeArgument(name: String): ResolvableTypeArgument? {
-    generateSequence(this) { it.ownerType }.forEach { type ->
-        type.typeArgumentsByName[name]?.let { return it }
-    }
-    return null
 }
 
 fun TypeResolver.infer(root: ResolvableType<*>?, type: KType, ignored: Set<String> = emptySet()) : ResolvableType<*>? {
@@ -139,6 +103,42 @@ fun TypeResolver.infer(root: ResolvableType<*>?, type: Type, ignored: Set<String
         }
         else -> error("Unsupported type: $type")
     }
+}
+
+@Suppress("UNCHECKED_CAST")
+inline fun <reified T> TypeResolver.buildType(
+    block: ResolvableTypeBuilder<T>.() -> Unit
+): ResolvableType<T> {
+    return buildType(T::class as KClass<T & Any>, block)
+}
+
+private fun ResolvableType<*>?.promptByOuterType(type: ResolvableType<*>, typeResolver: TypeResolver) {
+    require(type is ResolvableTypeImpl<*>) { "Type must be ResolvableTypeImpl" }
+
+    for (resolvableType in generateSequence(this) { it.ownerType }) {
+        if (type.isResolved || type.isInnerClass) {
+            break
+        }
+
+        for (typeArgument in resolvableType.typeArguments) {
+            val typeArgumentType = typeArgument.type ?: continue
+            type.prompt(
+                typeArgument.name, typeArgumentType.rawType,
+                resolvableType as ResolvableTypeImpl<*>, typeResolver
+            )
+
+            if (type.isResolved) {
+                break
+            }
+        }
+    }
+}
+
+private fun ResolvableType<*>?.getTypeArgument(name: String): ResolvableTypeArgument? {
+    generateSequence(this) { it.ownerType }.forEach { type ->
+        type.typeArgumentsByName[name]?.let { return it }
+    }
+    return null
 }
 
 internal class TypeResolverImpl(

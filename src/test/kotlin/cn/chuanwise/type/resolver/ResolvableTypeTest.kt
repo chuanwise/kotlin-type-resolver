@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse

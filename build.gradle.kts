@@ -20,62 +20,50 @@ plugins {
 }
 
 group = "cn.chuanwise"
-version = "0.1.0-SNAPSHOT"
+version = "0.1.0"
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation(libs.kotlin.reflect)
+    api(libs.kotlin.reflect)
 
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 tasks.test {
     useJUnitPlatform()
 }
 
-tasks.register("updateReadmeVersion") {
-    val file = File("README.md")
-    val pattern = "\${version}"
-    val replacement = version.toString()
-
-    file.writeText(file.readText().replace(pattern, replacement))
-}
-
-tasks.publish {
-    dependsOn("updateReadmeVersion")
-}
-
 publishing {
-    repositories {
-        maven {
-            val snapshot = version.toString().contains("snapshot", ignoreCase = true)
-            val suffix = if (snapshot) "snapshots" else "releases"
-
-            name = "Chuanwise"
-            url = uri("https://nexus.chuanwise.cn/repository/maven-${suffix}")
-
-            fun find(key: String, env: String): String? {
-                return rootProject.findProperty(key) as String? ?: System.getProperty(key) ?: System.getenv(env)
-            }
-
-            credentials {
-                username = find("nexus.username", "NEXUS_USERNAME")
-                password = find("nexus.password", "NEXUS_PASSWORD")
-            }
-        }
-    }
-
     publications {
-        create<MavenPublication>("product") {
-            artifactId = "kotlin-type-resolver"
-
-            artifact(tasks.kotlinSourcesJar)
+        create<MavenPublication>("maven") {
+            groupId = project.group.toString()
+            artifactId = project.name
+            version = project.version.toString()
 
             from(components["java"])
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHub"
+            url = uri("https://maven.pkg.github.com/chuanwise/kotlin-type-resolver")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
         }
     }
 }

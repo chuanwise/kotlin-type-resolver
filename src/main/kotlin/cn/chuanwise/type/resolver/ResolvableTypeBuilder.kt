@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 import java.lang.reflect.TypeVariable
 import kotlin.reflect.KClass

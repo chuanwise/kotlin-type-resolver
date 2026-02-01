@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Chuanwise and contributors.
+ * Copyright 2026 Chuanwise and contributors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.collections.get
 import kotlin.reflect.jvm.kotlinFunction
 
 private fun foo(): Nothing = error("Not implemented")

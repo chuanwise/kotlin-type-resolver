@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
 import kotlin.reflect.KTypeParameter
 import kotlin.reflect.KTypeProjection

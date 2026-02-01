@@ -14,16 +14,10 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
-import kotlin.reflect.KTypeParameter
-
-interface ResolvableTypeArgumentOwner {
-    val typeParameters: List<KTypeParameter>
-    val typeParametersByName: Map<String, KTypeParameter>
-
-    val typeArguments: List<ResolvableTypeArgument>
-    val typeArgumentsByName: Map<String, ResolvableTypeArgument>
+interface ResolvableTypeArgumentBound {
+    val type: ResolvableType<*>?
 
     val isResolved: Boolean
 }

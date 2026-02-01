@@ -1,5 +1,7 @@
 # Kotlin Type Resolver
 
+[English](README.md) | [简体中文](README-zh_CN.md)
+
 Tool for resolving Kotlin types, especially generic types; supports Kotlin JVM.
 
 ## Installation
@@ -8,11 +10,11 @@ Add following dependency to your `build.gradle.kts`:
 
 ```kts
 repositories {
-    maven("https://nexus.chuanwise.cn/repository/maven-public/")
+    maven("https://maven.pkg.github.com/chuanwise/kotlin-type-resolver")
 }
 
 dependencies {
-    implementation("cn.chuanwise:kotlin-type-resolver:0.1.0-SNAPSHOT")
+    implementation("cn.chuanwise:kotlin-type-resolver:0.1.0")
 }
 ```
 

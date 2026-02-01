@@ -14,15 +14,21 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
-import kotlin.reflect.KProperty
+import kotlin.reflect.KParameter
 
-interface ResolvableProperty<T> : ResolvableTypeMember {
-    val name: String
+/**
+ * 可解析函数的参数。
+ *
+ * @author Chuanwise
+ */
+interface ResolvableFunctionParameter {
+    val name: String?
+    val index: Int
+
+    val rawParameter: KParameter
 
     val type: ResolvableType<*>?
     val isResolved: Boolean
-
-    val rawProperty: KProperty<T>
 }

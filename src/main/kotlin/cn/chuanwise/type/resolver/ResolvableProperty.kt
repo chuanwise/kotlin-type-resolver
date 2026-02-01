@@ -14,10 +14,15 @@
  * limitations under the License.
  */
 
-package cn.chuanwise.typeresolver
+package cn.chuanwise.type.resolver
 
-interface ResolvableTypeArgumentBound {
+import kotlin.reflect.KProperty
+
+interface ResolvableProperty<T> : ResolvableTypeMember {
+    val name: String
+
     val type: ResolvableType<*>?
-
     val isResolved: Boolean
+
+    val rawProperty: KProperty<T>
 }
